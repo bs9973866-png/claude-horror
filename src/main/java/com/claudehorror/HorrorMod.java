@@ -67,9 +67,12 @@ public class HorrorMod {
 
     public static final ForgeConfigSpec CLIENT_CONFIG;
     public static final ForgeConfigSpec.BooleanValue JUMPSCARES;
+    public static final ForgeConfigSpec.BooleanValue ARG;
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         JUMPSCARES = b.comment("Show jumpscare screen").define("jumpscares", true);
+        ARG = b.comment("Glitches, fake disconnect screen, window title, text files in the game folder")
+                .define("arg", true);
         CLIENT_CONFIG = b.build();
     }
 
@@ -85,6 +88,7 @@ public class HorrorMod {
         MinecraftForge.EVENT_BUS.register(Director.class);
         MinecraftForge.EVENT_BUS.register(FlashlightItem.Lights.class);
         MinecraftForge.EVENT_BUS.register(Commands_.class);
+        MinecraftForge.EVENT_BUS.register(com.claudehorror.director.Haunt.class);
     }
 
     private static RegistryObject<SoundEvent> sound(String name) {

@@ -30,6 +30,8 @@ public class ClientEvents {
             e.registerAboveAll("horror", (gui, g, partial, w, h) -> {
                 if (ClientState.scareTicks > 0) drawScare(g, w, h);
                 else drawFear(g, w, h);
+                if (Arg.flashTicks > 0) drawScare(g, w, h);
+                if (Arg.textTicks > 0) Arg.drawText(g, w, h);
             });
         }
     }
@@ -45,9 +47,11 @@ public class ClientEvents {
             if (mc.level == null) {
                 ClientState.fear = 0;
                 ClientState.scareTicks = 0;
+                Arg.reset();
                 return;
             }
             if (mc.isPaused()) return;
+            Arg.tick();
             if (ClientState.scareTicks > 0) ClientState.scareTicks--;
             if (ClientState.fear > 35 && --beat <= 0) {
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(HorrorMod.HEARTBEAT.get(), 1F,

@@ -17,6 +17,7 @@ public class Net {
 
     public record Fear(int value) {}
     public record Scare(int ticks) {}
+    public record Glitch(int type, String text) {}
 
     public static void register() {
         CHANNEL.registerMessage(0, Fear.class,
@@ -33,6 +34,14 @@ public class Net {
                 (m, ctx) -> {
                     ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
                             () -> () -> ClientState.scare(m.ticks())));
+                    ctx.get().setPacketHandled(true);
+                });
+        CHANNEL.registerMessage(2, Glitch.class,
+                (m, buf) -> { buf.writeVarInt(m.type()); buf.writeUtf(m.text()); },
+                (FriendlyByteBuf buf) -> new Glitch(buf.readVarInt(), buf.readUtf()),
+                (m, ctx) -> {
+                    ctx.get().enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                            () -> () -> com.claudehorror.client.Arg.handle(m.type(), m.text())));
                     ctx.get().setPacketHandled(true);
                 });
     }

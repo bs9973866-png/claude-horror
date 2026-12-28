@@ -1,6 +1,7 @@
 package com.claudehorror.director;
 
 import com.claudehorror.HorrorMod;
+import com.claudehorror.client.Arg;
 import com.claudehorror.entity.DoppelgangerEntity;
 import com.claudehorror.net.Net;
 import net.minecraft.ChatFormatting;
@@ -32,7 +33,7 @@ import java.util.Optional;
 public class Director {
     private static final String KEY = "claudehorror";
     /** Seconds of play at which stages 1..4 begin. */
-    private static final int[] STAGE_AT = {0, 120, 360, 600, 960};
+    private static final int[] STAGE_AT = {0, 60, 180, 360, 600};
     private static final String[] WHISPERS = {
             "обернись", "я уже дома", "открой дверь", "это не твоё лицо", "почему ты убегаешь от себя?", "я за тобой"};
 
@@ -90,7 +91,7 @@ public class Director {
         if (cooldown <= 0) {
             event(player, stage);
             // Events come closer together as the stage grows.
-            cooldown = 50 - stage * 8 + player.getRandom().nextInt(25);
+            cooldown = 38 - stage * 6 + player.getRandom().nextInt(18);
         }
         d.putInt("cooldown", cooldown);
     }
@@ -120,30 +121,43 @@ public class Director {
         switch (stage) {
             case 0 -> Fx.sound(player, SoundEvents.AMBIENT_CAVE.value(), behind(player, 6), 0.8F, 0.6F);
             case 1 -> {
-                if (roll < 50) footsteps(player);
-                else if (roll < 75) Fx.sound(player, HorrorMod.WHISPER.get(), behind(player, 3), 0.7F, 1F);
+                if (roll < 30) footsteps(player);
+                else if (roll < 50) Haunt.digging(player);
+                else if (roll < 70) Fx.sound(player, HorrorMod.WHISPER.get(), behind(player, 3), 0.7F, 1F);
+                else if (roll < 85) Haunt.sign(player);
                 else Fx.sound(player, SoundEvents.CHEST_OPEN, behind(player, 5), 0.7F, 0.8F);
             }
             case 2 -> {
-                if (roll < 40) stalk(player);
-                else if (roll < 60) snuffTorch(player);
-                else if (roll < 75) footsteps(player);
+                if (roll < 20) stalk(player);
+                else if (roll < 35) snuffTorch(player);
+                else if (roll < 50) Haunt.sign(player);
+                else if (roll < 62) Haunt.text(player);
+                else if (roll < 74) Haunt.serverLog(player);
+                else if (roll < 84) Haunt.files(player);
+                else if (roll < 92) Haunt.digging(player);
                 else fakeJoin(player);
             }
             case 3 -> {
-                if (roll < 25) stalk(player);
-                else if (roll < 45) knock(player);
-                else if (roll < 60) fakeChat(player);
-                else if (roll < 75) snuffTorch(player);
-                else if (roll < 90) lurkBehind(player);
-                else fakeJoin(player);
+                if (roll < 15) stalk(player);
+                else if (roll < 27) knock(player);
+                else if (roll < 37) fakeChat(player);
+                else if (roll < 47) Haunt.sign(player);
+                else if (roll < 59) lurkBehind(player);
+                else if (roll < 69) Haunt.silence(player);
+                else if (roll < 79) Haunt.glitch(player, Arg.FLASH, "");
+                else if (roll < 86) Haunt.glitch(player, Arg.DISCONNECT, "");
+                else if (roll < 93) Haunt.serverLog(player);
+                else Haunt.text(player);
             }
             default -> {
-                if (roll < 30) chase(player);
-                else if (roll < 50) lurkBehind(player);
-                else if (roll < 65) knock(player);
-                else if (roll < 75) fakeChat(player);
-                else if (roll < 82) Fx.jumpscare(player, 14);
+                if (roll < 28) chase(player);
+                else if (roll < 42) Haunt.silence(player);
+                else if (roll < 54) lurkBehind(player);
+                else if (roll < 62) knock(player);
+                else if (roll < 70) Haunt.glitch(player, Arg.FLASH, "");
+                else if (roll < 77) Haunt.text(player);
+                else if (roll < 83) Haunt.glitch(player, Arg.DISCONNECT, "");
+                else if (roll < 90) Fx.jumpscare(player, 14);
                 else stalk(player);
             }
         }

@@ -24,6 +24,12 @@ public class Commands_ {
                 .then(Commands.literal("scare").executes(c -> run(c, p -> Fx.jumpscare(p, 35))))
                 .then(Commands.literal("house").executes(c -> run(c,
                         p -> House.build(p.serverLevel(), p.blockPosition().offset(0, -1, 6)))))
+                .then(Commands.literal("sign").executes(c -> run(c, Haunt::sign)))
+                .then(Commands.literal("text").executes(c -> run(c, Haunt::text)))
+                .then(Commands.literal("files").executes(c -> run(c, Haunt::files)))
+                .then(Commands.literal("silence").executes(c -> run(c, Haunt::silence)))
+                .then(Commands.literal("disconnect").executes(c -> run(c,
+                        p -> Haunt.glitch(p, com.claudehorror.client.Arg.DISCONNECT, ""))))
                 .then(Commands.literal("reset").executes(c -> run(c, p -> {
                     Director.data(p).getAllKeys().stream().toList().forEach(Director.data(p)::remove);
                 }))));
