@@ -44,6 +44,7 @@ public class SealItem extends Item {
             Director.data(p).putInt("time", 0);
             Director.data(p).putInt("fear", 0);
             Director.data(p).putInt("notes", 0);
+            Director.data(p).putBoolean("house", false);
             com.claudehorror.director.Fx.sound(p, HorrorMod.SCREAM.get(), doppel.position(), 2F, 0.5F);
             com.claudehorror.director.Fx.sound(p, SoundEvents.BEACON_ACTIVATE, p.position(), 1F, 1F);
             doppel.vanish();
