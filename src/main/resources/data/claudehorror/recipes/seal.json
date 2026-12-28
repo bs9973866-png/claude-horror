@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "claudehorror:note_1"
+    },
+    {
+      "item": "claudehorror:note_2"
+    },
+    {
+      "item": "claudehorror:note_3"
+    },
+    {
+      "item": "claudehorror:note_4"
+    },
+    {
+      "item": "claudehorror:note_5"
+    }
+  ],
+  "result": {
+    "item": "claudehorror:seal"
+  }
+}

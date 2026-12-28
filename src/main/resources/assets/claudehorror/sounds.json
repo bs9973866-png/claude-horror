@@ -1,0 +1,38 @@
+{
+  "scream": {
+    "subtitle": "subtitles.claudehorror.scream",
+    "sounds": [
+      "claudehorror:scream"
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.claudehorror.heartbeat",
+    "sounds": [
+      "claudehorror:heartbeat"
+    ]
+  },
+  "knock": {
+    "subtitle": "subtitles.claudehorror.knock",
+    "sounds": [
+      "claudehorror:knock"
+    ]
+  },
+  "whisper": {
+    "subtitle": "subtitles.claudehorror.whisper",
+    "sounds": [
+      "claudehorror:whisper"
+    ]
+  },
+  "breath": {
+    "subtitle": "subtitles.claudehorror.breath",
+    "sounds": [
+      "claudehorror:breath"
+    ]
+  },
+  "drone": {
+    "subtitle": "subtitles.claudehorror.drone",
+    "sounds": [
+      "claudehorror:drone"
+    ]
+  }
+}
