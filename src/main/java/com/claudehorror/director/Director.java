@@ -197,14 +197,27 @@ public class Director {
         CompoundTag d = data(player);
         d.putInt("fear", 20);
         d.putInt("cooldown", 45);
-        int next = Math.max(1, d.getInt("notes"));
-        if (next < 5 && player.isAlive()) {
-            d.putInt("notes", next + 1);
-            ItemEntity item = new ItemEntity(player.level(), player.getX(), player.getY() + 0.5, player.getZ(),
-                    new ItemStack(HorrorMod.NOTES.get(next).get()));
-            item.setUnlimitedLifetime();
-            player.level().addFreshEntity(item);
+        if (!player.isAlive()) return;
+        // No flat ground for the house: the first note and the flashlight come to the player instead.
+        if (!d.getBoolean("house")) {
+            d.putBoolean("house", true);
+            d.putInt("notes", 1);
+            drop(player, new ItemStack(HorrorMod.NOTES.get(0).get()));
+            drop(player, new ItemStack(HorrorMod.FLASHLIGHT.get()));
+            drop(player, new ItemStack(HorrorMod.BATTERY.get(), 4));
+            return;
         }
+        int next = Math.max(1, d.getInt("notes"));
+        if (next < 5) {
+            d.putInt("notes", next + 1);
+            drop(player, new ItemStack(HorrorMod.NOTES.get(next).get()));
+        }
+    }
+
+    private static void drop(ServerPlayer player, ItemStack stack) {
+        ItemEntity item = new ItemEntity(player.level(), player.getX(), player.getY() + 0.5, player.getZ(), stack);
+        item.setUnlimitedLifetime();
+        player.level().addFreshEntity(item);
     }
 
     private static List<BlockPos> nearby(ServerPlayer player, int r, java.util.function.Predicate<BlockState> test) {
